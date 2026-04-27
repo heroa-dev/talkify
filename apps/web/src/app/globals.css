@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+:root.light {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+:root.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+:root.dark .bg-white,
+:root.dark .bg-white\/95 {
+  background-color: rgb(24 24 27 / 0.96) !important;
+}
+
+:root.dark .bg-zinc-50 {
+  background-color: #09090b !important;
+}
+
+:root.dark .bg-zinc-100 {
+  background-color: #27272a !important;
+}
+
+:root.dark .bg-zinc-900 {
+  background-color: #fafafa !important;
+  color: #18181b !important;
+}
+
+:root.dark .text-zinc-900,
+:root.dark .text-zinc-800 {
+  color: #f4f4f5 !important;
+}
+
+:root.dark .text-zinc-700,
+:root.dark .text-zinc-600 {
+  color: #d4d4d8 !important;
+}
+
+:root.dark .text-zinc-500,
+:root.dark .text-zinc-400 {
+  color: #a1a1aa !important;
+}
+
+:root.dark .border-zinc-100,
+:root.dark .border-zinc-200 {
+  border-color: #3f3f46 !important;
+}
+
+:root.dark input,
+:root.dark textarea,
+:root.dark select {
+  background-color: #18181b;
+  color: #f4f4f5;
+  border-color: #3f3f46;
+}
+
+:root.dark input::placeholder,
+:root.dark textarea::placeholder {
+  color: #71717a;
+}
+
+:root.dark .hover\:bg-zinc-50:hover,
+:root.dark .hover\:bg-zinc-100:hover {
+  background-color: #27272a !important;
+}
+
+:root.dark .hover\:text-zinc-900:hover {
+  color: #fafafa !important;
+}
+
+:root.dark .shadow-sm,
+:root.dark .shadow-lg,
+:root.dark .shadow-xl,
+:root.dark .shadow-2xl {
+  --tw-shadow-color: rgb(0 0 0 / 0.45);
+  --tw-shadow: var(--tw-shadow-colored);
+}
+
+:root.dark .prose {
+  color: #e4e4e7;
+}
+
+:root.dark .prose :where(strong):not(:where(.not-prose, .not-prose *)) {
+  color: #fafafa;
+}
+
+:root.dark .rich-editor .ProseMirror code {
+  background: #27272a;
+}
+
+:root.dark .rich-editor .ProseMirror blockquote {
+  border-left-color: #52525b;
+  color: #d4d4d8;
+}
+
+.rich-editor .ProseMirror p {
+  margin: 0.65rem 0;
+}
+
+.rich-editor .ProseMirror h1 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.rich-editor .ProseMirror h2 {
+  margin: 0.9rem 0 0.45rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.rich-editor .ProseMirror h3 {
+  margin: 0.8rem 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.rich-editor .ProseMirror ul,
+.rich-editor .ProseMirror ol {
+  margin: 0.65rem 0;
+  padding-left: 1.35rem;
+}
+
+.rich-editor .ProseMirror ul {
+  list-style: disc;
+}
+
+.rich-editor .ProseMirror ol {
+  list-style: decimal;
+}
+
+.rich-editor .ProseMirror blockquote {
+  margin: 0.8rem 0;
+  border-left: 3px solid #d4d4d8;
+  padding-left: 0.9rem;
+  color: #52525b;
+}
+
+.rich-editor .ProseMirror pre {
+  margin: 0.8rem 0;
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  background: #18181b;
+  padding: 0.9rem;
+  color: #fafafa;
+}
+
+.rich-editor .ProseMirror code {
+  border-radius: 0.25rem;
+  background: #f4f4f5;
+  padding: 0.1rem 0.25rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9em;
+}
+
+.rich-editor .ProseMirror pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.rich-editor .ProseMirror a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.rich-editor .ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  margin: 0.8rem 0;
+  border-radius: 0.5rem;
+}
+
+.rich-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: "Write your post. Use headings, lists, quotes, links, colors, and highlights...";
+  float: left;
+  height: 0;
+  color: #a1a1aa;
+  pointer-events: none;
+}
